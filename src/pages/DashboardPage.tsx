@@ -7,6 +7,9 @@ import {
 
 import type { LucideIcon } from "lucide-react";
 
+import { useAuth } from "../hooks/useAuth";
+import { useOrganization } from "../hooks/userOrganization";
+
 interface StatCard {
   title: string;
   value: string;
@@ -37,18 +40,40 @@ const stats: StatCard[] = [
 ];
 
 export default function DashboardPage() {
+  const { user } = useAuth();
+
+  const {
+    activeOrganization,
+    loading,
+  } = useOrganization();
+
+  const organization = activeOrganization?.organization;
+
+  if (loading) {
+    return (
+      <div className="p-6 text-slate-500">
+        Loading dashboard...
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
+
+      {/* Dashboard Header */}
       <div>
         <h1 className="text-3xl font-bold text-slate-900">
-          Welcome to SupportAI
+          Welcome, {user?.name}
         </h1>
 
         <p className="mt-2 text-slate-500">
-          Your customer support workspace overview.
+          {organization?.name
+            ? `${organization.name} workspace overview`
+            : "Your customer support workspace overview"}
         </p>
       </div>
 
+      {/* Statistics Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ title, value, icon: Icon }) => (
           <div
@@ -65,15 +90,16 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <p className="mt-4 text-3xl font-bold">
+            <p className="mt-4 text-3xl font-bold text-slate-900">
               {value}
             </p>
           </div>
         ))}
       </div>
 
+      {/* Recent Ticket Activity */}
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold">
+        <h2 className="text-lg font-semibold text-slate-900">
           Recent Ticket Activity
         </h2>
 
@@ -92,6 +118,7 @@ export default function DashboardPage() {
           </p>
         </div>
       </section>
+
     </div>
   );
 }

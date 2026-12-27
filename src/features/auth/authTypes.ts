@@ -29,3 +29,9 @@ export interface AuthResponse {
   accessToken: string;
   organization?: Organization;
 }
+
+export interface RefreshResponse {
+  accessToken: string;
+  user?: User;
+  organization?: Organization;
+}
