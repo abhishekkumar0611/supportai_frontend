@@ -29,6 +29,7 @@ const navigation: NavigationItem[] = [
     path: "/organizations",
     icon: Building2,
   },
+  
   {
     label: "Team Members",
     path: "/team",

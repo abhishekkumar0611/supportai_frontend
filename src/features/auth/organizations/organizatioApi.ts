@@ -7,6 +7,13 @@ import type {
   OrganizationsResponse,
 } from "./organizationTypes";
 
+import type {
+  CreateOrganizationPayload,
+  UpdateOrganizationPayload,
+} from "./organizationTypes";
+
+
+
 export const getMyOrganizations = async (): Promise<
   OrganizationMembership[]
 > => {
@@ -24,6 +31,30 @@ export const getOrganizationById = async (
   const response = await api.get<
     ApiResponse<OrganizationMembership>
   >(`/organizations/${organizationId}`);
+
+  return response.data.data;
+};
+
+
+export const createOrganization = async (
+  payload: CreateOrganizationPayload
+) => {
+  const response = await api.post<ApiResponse<unknown>>(
+    "/organizations",
+    payload
+  );
+
+  return response.data.data;
+};
+
+export const updateOrganization = async (
+  organizationId: string,
+  payload: UpdateOrganizationPayload
+) => {
+  const response = await api.patch<ApiResponse<unknown>>(
+    `/organizations/${organizationId}`,
+    payload
+  );
 
   return response.data.data;
 };

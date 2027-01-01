@@ -2,7 +2,7 @@ import { Toaster } from "react-hot-toast";
 
 import AuthProvider from "./context/AuthContext.tsx";
 import AppRoutes from "./routes/AppRoutes";
-import OrganizationProvider from "./context/OrganizationContext.tsx"
+import OrganizationProvider from "./context/OrganizationContext.tsx";
 
 export default function App() {
   return (

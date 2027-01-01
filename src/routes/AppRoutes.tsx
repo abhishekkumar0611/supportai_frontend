@@ -8,7 +8,6 @@ import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 
 import OrganizationsPage from "../features/auth/organizations/pages/OrganizationPage";
-
 import DashboardPage from "../pages/DashboardPage";
 import ModulePage from "../pages/ModulePage";
 
@@ -33,7 +32,7 @@ export default function AppRoutes() {
             path="/organizations"
             element={<OrganizationsPage />}
           />
-
+          
 
 
           <Route
